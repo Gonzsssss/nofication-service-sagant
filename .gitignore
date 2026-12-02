@@ -27,3 +27,6 @@ replay_pid*
 .vscode/
 .idea/
 *.iml
+
+# Environment variables
+.env
