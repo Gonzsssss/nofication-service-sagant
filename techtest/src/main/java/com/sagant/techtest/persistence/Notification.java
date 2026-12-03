@@ -1,5 +1,6 @@
 package com.sagant.techtest.persistence;
 
+import java.time.Duration;
 import java.time.Instant;
 import java.util.Map;
 import java.util.UUID;
@@ -68,5 +69,70 @@ public class Notification {
     }
     public NotificationStatus getStatus() {
         return status;
+    }
+
+    public String getRecipient() {
+        return recipient;
+    }
+
+    public Channel getChannel() {
+        return channel;
+    }
+
+    public String getSubject() {
+        return subject;
+    }
+
+    public String getBody() {
+        return body;
+    }
+
+    public Priority getPriority() {
+        return priority;
+    }
+
+    public Map<String, String> getMetadata() {
+        return metadata;
+    }
+
+    /**
+     * Marcar la notificación como en progreso
+     */
+    public void markInProgress() {
+        this.status = NotificationStatus.IN_PROGRESS;
+        this.lockedAt = Instant.now();
+    }
+
+    /**
+     * Marcar la notificación como enviada
+     */
+    public void markSent() {
+        this.status = NotificationStatus.SENT;
+        this.lockedAt = null;
+        this.lastError = null;
+    }
+
+    /**
+     * Marca la notificación como "envío fallido", aumentando el contador de intentos, actualizando el último error
+     * y la fecha de próximo intento.
+     * @param error El error que ocurrió
+     * @param maxAttempts El número máximo de intentos permitidos
+     * @param delay La duración del retraso antes de intentar nuevamente
+     */
+    public void markFailedAttempt(String error, int maxAttempts, Duration delay) {
+        this.attempts++; // Aumentar en 1 la cantidad de intentos fallidos
+        this.lastError = error; // Actualizar el último error
+        this.lockedAt = null; // Liberar la notificación para que pueda ser reclamada nuevamente
+
+        // Chequear cantidad máxima de intentos fallidos
+        if (this.attempts >= maxAttempts) {
+            // Si se alcanzó el límite de intentos, marcar como fallida y ya no hay fecha de reintento
+            this.status = NotificationStatus.FAILED;
+            this.nextAttemptAt = null;
+        } else {
+            // Si aún quedan reintentos, volver a PENDING y calcular fecha de siguiente intento en base al delay
+            this.status = NotificationStatus.PENDING;
+            this.nextAttemptAt = Instant.now().plus(delay);
+        }
     }
 }
