@@ -19,7 +19,7 @@ public interface NotificationRepository extends JpaRepository<Notification, UUID
         SELECT *
         FROM notifications
         WHERE status = 'PENDING'
-          AND channel = 'LOG'
+          AND channel IN ('LOG', 'SERVICE')
           AND (next_attempt_at IS NULL OR next_attempt_at <= now())
         ORDER BY
         CASE priority
@@ -32,5 +32,5 @@ public interface NotificationRepository extends JpaRepository<Notification, UUID
         LIMIT 1
         """, 
         nativeQuery = true)
-    Optional<Notification> lockNextLog();
+    Optional<Notification> lockNextNotification();
 }

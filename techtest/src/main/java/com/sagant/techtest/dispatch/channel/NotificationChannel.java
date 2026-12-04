@@ -1,4 +1,4 @@
-package com.sagant.techtest.dispatch;
+package com.sagant.techtest.dispatch.channel;
 
 import com.sagant.techtest.domain.Channel;
 import com.sagant.techtest.persistence.Notification;

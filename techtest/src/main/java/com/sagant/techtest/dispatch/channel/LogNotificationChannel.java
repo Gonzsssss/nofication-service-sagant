@@ -1,9 +1,10 @@
-package com.sagant.techtest.dispatch;
+package com.sagant.techtest.dispatch.channel;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
+import com.sagant.techtest.dispatch.LogMessage;
 import com.sagant.techtest.domain.Channel;
 import com.sagant.techtest.persistence.Notification;
 

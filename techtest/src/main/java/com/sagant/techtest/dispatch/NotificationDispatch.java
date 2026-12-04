@@ -12,6 +12,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
+import com.sagant.techtest.dispatch.channel.NotificationChannel;
 import com.sagant.techtest.domain.Channel;
 import com.sagant.techtest.persistence.Notification;
 import com.sagant.techtest.persistence.NotificationRepository;
@@ -40,7 +41,7 @@ public class NotificationDispatch {
     @Transactional
     public void dispatchPendingNotifications() {
         // Obtener la siguiente notificación pendiente a ser enviada de tipo LOG
-        Optional<Notification> nextNotification = repository.lockNextLog();
+        Optional<Notification> nextNotification = repository.lockNextNotification();
 
         // Si no hay notificaciones pendientes, salir
         if (nextNotification.isEmpty()) {
