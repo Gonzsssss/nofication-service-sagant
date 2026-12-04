@@ -139,3 +139,18 @@ También levanta la imagen con la base de datos Postgres en el puerto 5432. La B
     - Contraseña: NotifyMe2026*
 
 Estos datos ya se encuentran hardcoded en `docker-compose.yml`.
+
+# 6.4. Tests
+Con la base levantada (`docker compose up`), desde `techtest`:
+
+```bash
+./mvnw test
+```
+
+`NotificationRetryTest` no usa la base: prueba que al tercer fallo la notificación pasa a `FAILED`, controlando en cada intento intermedio que se manejen correctamente los cambios de estado.
+
+`NotificationApiTest` llama al `POST /api/notifications` contra Postgres y valida:
+    - Que se rechacen llamados sin X-API-KEY, respondiendo 401
+    - Que se rechacen llamados con X-API-KEY incorrecta, respondiendo acá también 401
+    - Que de error sin la información de la Notificación no viene completa (en el caso que hay, valida que falle si `Recipient` es vacío), respondiendo 400.
+    - Que con un body válido responde 202 y deja la fila en `PENDING`.

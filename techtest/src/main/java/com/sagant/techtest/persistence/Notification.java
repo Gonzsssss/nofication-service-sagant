@@ -95,6 +95,18 @@ public class Notification {
         return metadata;
     }
 
+    public int getAttempts() {
+        return attempts;
+    }
+
+    public Instant getNextAttemptAt() {
+        return nextAttemptAt;
+    }
+    
+    public String getLastError() {
+        return lastError;
+    }
+
     /**
      * Marcar la notificación como en progreso
      */

@@ -28,8 +28,8 @@ public class NotificationDispatch {
     private final Map<Channel, NotificationChannel> channels;
 
     // Configuración de reintentos con valores fijos definidos para la prueba
-    private static final int MAX_ATTEMPTS = 3;
-    private static final Duration RETRY_DELAY = Duration.ofSeconds(10);
+    public static final int MAX_ATTEMPTS = 3;
+    public static final Duration RETRY_DELAY = Duration.ofSeconds(10);
 
     public NotificationDispatch(NotificationRepository notifications, List<NotificationChannel> channels) {
         this.repository = notifications;
